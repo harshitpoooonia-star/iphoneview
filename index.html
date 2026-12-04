@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Backup">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1d1f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD4klEQVR4Xu3cTW4bVxCF0ZaRXQjwxCMjO/OCvLMg2/GAACGIvyV3VxVfnTO2Sefx8utGJPLt/fuPDa755li4xTgwDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuL+if+VbP/9/pn9lFn+/fV/1lN9xVvbL4xbeBOXeq6k3ThGbaL5SnrdkA5fxrb1OoEu5TCLTzpcaFqUwzIudTiT+nI8PIUO76GDNP9vLx7H/dNZeBYftT2EynHcOZQhs3hyIlWnUTaOW8uoOogmWh1LixvSs+HL2LZeJ1AzjqvvD8s4uXoOD29dj1AwDst4qMk+CsbBq2gxDheUnj9kyR5HybVzGcmnlz2Onm+RnsqDWj8O2kodx2UVy98czV2eT+aVJXUcvBbj4CbjwDiIUw6UgzjlQDmIUw6UgzjlQDmIUw5ueoHv5zhU2w8UdTB0HE/+4Pv8x2b+asG4cTw5i09Of2vaRAaN42uz+GjaRKbckP79Ms52fKjmRoxj95dz9wfsaf1xHPRCHvSwrSw+jkNfwkMfvIOVx5Hw4iU8RaFlx5H2sqU9Ub41x5H8giU/XZo1x8EuFhxHyfu45EmPtuA42Mtq4yh8Bxc+9UFWGwc7Mg5uWmoc5WEv/wfsa6lxsC/jYMZlhX0pB8pBnHKgHMQpB8pB3FLlKP/QUfk/YF9LjYN9GQdj7jkKw1741AdRDsaUo+qz8OtlY9uUg1HlyI/HktlYuRxpL1jaE+Vb+YY04WVLeIpCK4/j6OvL2stY+bJydtBLeNDDtrJ4OU52fyF3f8CeRoxj330MWca2Tfo2wdOL+jcfLZkzi5NBXzX58RITnci0WQwdx6e7EF9vfce4cnwyMwlPmnJDyhcYBzcZB8ZBnHKgHMQpB8pBnHKgHMQpB8pBnHKgHMSlluPy5+PRX7qZ5vJ8Mn/HIHUcvJb6cYjHLeUnkz2OzCquJ/n0ssdxVflbpKEOZ9JiHPRUMI6rbezwRunj6mkkX1PKPitrH3c0WUbZONren5drVdC39+8/qk7kzkHkJ7Rcw9OoHMfDT64OmUjbT90Vj+PhPvb9gHw3Dy8itW+P+nE8s4+ZapfR5Ya0/BQa6nAmLcpx9jCzE3SYxUnB/wS7o8+5VGl1Ar3K8dGoirTaxFnfcUy41vTcxCuNgyq97jloxTi4yTgwDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+UgTjlQDuKUA+Ug7g8equyXoi7VGwAAAABJRU5ErkJggg==">
+<title>iPhone Backup</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:#fff;--bg2:#f2f2f7;--grp:#fff;--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--sep:rgba(60,60,67,.29);
+  --label:#000;--label2:rgba(60,60,67,.6);--label3:rgba(60,60,67,.3);--tint:#007aff;--in:#e9e9eb;--out:#007aff;--outtx:#fff;--mat:rgba(249,249,249,.84);
+  --tile:120px;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--bg2:#000;--grp:#1c1c1e;--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.36);--sep:rgba(84,84,88,.65);
+  --label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--tint:#0a84ff;--in:#262629;--out:#0a84ff;--mat:rgba(29,29,31,.82)}}
+body[data-s=wa]{--out:#d9fdd3;--outtx:#111b21}
+@media (prefers-color-scheme:dark){body[data-s=wa]{--out:#144d37;--outtx:#fff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px;font:-apple-system-body;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--label);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--tint) 60%,transparent);outline-offset:2px;border-radius:8px}
+#app{display:flex;flex-direction:column;height:100dvh}
+main{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+main.list{background:var(--bg2)}
+.scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+svg{display:block}
+
+/* navigation bar: inline title, large title collapses into it on scroll */
+header{position:relative;z-index:5;padding-top:var(--sat);background:var(--mat);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid transparent;transition:border-color .2s}
+header.collapsed{border-bottom-color:var(--sep)}
+header .bar{height:44px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px}
+header .mid{text-align:center;min-width:0;max-width:56vw;transition:opacity .15s}
+header:not(.collapsed) .mid.lg{opacity:0}
+.nt{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns{font-size:.7rem;color:var(--label2);margin-top:-1px}
+.back{display:flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 8px;color:var(--tint);font-size:1rem}
+.back svg{margin-left:-2px}
+.lt{padding:2px 20px 6px}
+.lt h1{margin:0;font-size:2rem;font-weight:700;letter-spacing:.2px;line-height:1.15}
+.lt p{margin:2px 0 0;font-size:.88rem;color:var(--label2)}
+
+/* tab bar */
+nav{display:flex;background:var(--mat);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-top:.5px solid var(--sep);padding-bottom:var(--sab)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;min-height:49px;color:var(--label2);font-size:.62rem;font-weight:500}
+nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--tint)}
+nav button.on svg{stroke-width:2.1;fill:color-mix(in srgb,var(--tint) 18%,transparent)}
+
+/* filter capsules */
+.chips{display:flex;gap:8px;padding:8px 16px;overflow:auto;flex:none;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:32px;padding:0 14px;border-radius:16px;background:var(--fill);color:var(--label);font-size:.88rem;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--tint);color:#fff}
+
+/* photo grid */
+.month h3{position:sticky;top:0;z-index:2;margin:0;padding:12px 16px 6px;font-size:1.05rem;font-weight:700;background:var(--mat);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.month h3 small{color:var(--label2);font-weight:400;font-size:.8rem;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile),1fr));gap:1px}
+.tile{position:relative;aspect-ratio:1;background:var(--fill);overflow:hidden;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.tile img.ok{opacity:1}
+.tile.file{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--label2);font-size:.7rem;padding:6px;text-align:center}
+.tile.file b{font-size:.8rem;color:var(--label);background:var(--fill2);padding:4px 8px;border-radius:6px}
+.badge{position:absolute;right:5px;bottom:5px;font-size:.62rem;font-weight:600;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:2px 6px;border-radius:99px}
+.badge.tl{left:5px;top:5px;right:auto;bottom:auto}
+.empty{padding:56px 24px;color:var(--label2);text-align:center;font-size:.94rem;line-height:1.4}
+
+/* search field */
+.sw{padding:6px 16px 10px}
+.search{display:block;width:100%;height:36px;border:0;border-radius:10px;background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M16 16l5 5'/></svg>") no-repeat 10px center;color:var(--label);padding:0 12px 0 34px;font:inherit;font-size:1rem;-webkit-appearance:none;appearance:none}
+.search::placeholder{color:var(--label2)}
+.convo-find{padding:8px 16px;background:var(--bg)}
+.convo-find .search{margin:0}
+
+/* inset grouped list */
+.group{margin:0 16px 24px;border-radius:12px;background:var(--grp);overflow:hidden}
+.row{position:relative;display:flex;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 14px 8px 16px;text-align:left}
+.row:active{background:var(--fill)}
+.row+.row::before{content:"";position:absolute;top:0;left:68px;right:0;border-top:.5px solid var(--sep)}
+.row.nolead+.row.nolead::before{left:16px}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:1rem;color:#fff}
+.row .txt{min-width:0;flex:1}
+.row .nm{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sb{color:var(--label2);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.row .rt{display:flex;align-items:center;gap:6px;color:var(--label2);font-size:.82rem;flex:none}
+.row .rt svg{color:var(--label3)}
+
+/* messages */
+.convo{flex:1;overflow:auto;padding:6px 12px 20px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.day{align-self:center;margin:14px 0 6px;color:var(--label2);font-size:.7rem;font-weight:600;text-align:center}
+.msg{max-width:78%;margin:1px 0;display:flex;flex-direction:column;align-items:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.who{font-size:.7rem;color:var(--label2);margin:6px 0 2px 14px}
+.bub{background:var(--in);color:var(--label);border-radius:18px;padding:7px 13px 8px;line-height:1.3;font-size:1rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me .bub{background:var(--out);color:var(--outtx)}
+.bub .tm{float:right;margin:7px 0 -4px 10px;font-size:.62rem;opacity:.6;white-space:nowrap}
+.bub a{color:inherit;text-decoration:underline}
+.bub.media{padding:2px;border-radius:18px}
+.bub.media img{display:block;max-width:240px;max-height:320px;min-width:120px;min-height:90px;border-radius:16px;object-fit:cover;background:var(--fill)}
+.bub.missing{color:var(--label2);background:var(--fill);font-style:italic;font-size:.88rem}
+.bub audio{height:34px;width:230px;display:block}
+.sys{align-self:center;color:var(--label2);font-size:.75rem;margin:8px 0;text-align:center}
+
+/* notes */
+.note-doc{padding:8px 20px 60px;line-height:1.4;font-size:1rem;max-width:720px;margin:0 auto}
+.note-doc p{margin:0;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-doc .s0{font-size:1.65rem;font-weight:700;margin-bottom:6px}.note-doc .s1{font-size:1.3rem;font-weight:700;margin-top:10px}.note-doc .s2{font-size:1.1rem;font-weight:600}
+.note-doc .li{display:flex;gap:8px}.note-doc .li>i{font-style:normal;color:var(--tint);min-width:14px;text-align:right}
+.note-doc .done span{color:var(--label2);text-decoration:line-through}
+.note-meta{color:var(--label2);font-size:.75rem;text-align:center;margin:4px 0 14px}
+.att{padding:1px 8px;border-radius:6px;background:var(--fill);color:var(--label2);font-size:.8rem}
+.note-doc a{color:var(--tint)}
+
+/* buttons + onboarding */
+.btn{min-height:44px;padding:0 18px;border-radius:12px;background:var(--fill);color:var(--tint);font-size:1rem;font-weight:500}
+.btn.pri{background:var(--tint);color:#fff;font-weight:600;border-radius:14px;min-height:50px;width:100%}
+.more{align-self:center;margin:6px 0 12px}
+.boot{margin:auto;padding:32px 28px;text-align:center;max-width:420px;width:100%}
+.app-icon{width:88px;height:88px;margin:0 auto 20px;border-radius:20px;background:linear-gradient(160deg,#ff9f0a,#ff375f);display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.app-icon svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.boot h2{margin:0 0 8px;font-size:1.65rem;font-weight:700}
+.boot p{color:var(--label2);margin:0 0 24px;font-size:.94rem;line-height:1.4}
+#log{white-space:pre-wrap;font-size:.82rem;color:var(--label2);margin-top:16px}
+
+/* viewer */
+.lb{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;color:#fff;animation:fade .2s}
+.lb[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stage{flex:1;display:grid;place-items:center;min-height:0;position:relative;touch-action:pan-y}
+.stage img,.stage video{max-width:100vw;max-height:100%;object-fit:contain;grid-area:1/1}
+.stage .lv{opacity:0;pointer-events:none}.stage.playing .lv{opacity:1}
+.lbx{position:absolute;top:calc(var(--sat) + 8px);left:12px;z-index:3;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(60,60,64,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;font-weight:600}
+.lbbar{display:flex;align-items:center;gap:4px;padding:6px 8px calc(6px + var(--sab));background:rgba(20,20,22,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.lbbar .g{flex:1;min-width:0;text-align:center}
+.lbbar .d{font-size:.8rem;font-weight:600}.lbbar .c{font-size:.7rem;color:#9b9ba1}
+.lbi{width:44px;height:44px;display:grid;place-items:center;color:#0a84ff;text-decoration:none}
+.lbi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-s="photos">
+<div id="app">
+  <header id="top"></header>
+  <main id="main"></main>
+  <nav id="nav" hidden></nav>
+</div>
+<div class="lb" id="lb" hidden>
+  <button class="lbx" id="lbx">Done</button>
+  <div class="stage" id="stage"></div>
+  <div class="lbbar" id="lbbar"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
+<script>
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const h = (tag, a={}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(a)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k instanceof Node ? k : String(k));
+  return e;
+};
+const enc = encodeURIComponent, APPLE = 978307200;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtTime = t => new Date(t*1000).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const dayLabel = t => new Date(t*1000).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtFull = t => new Date(t*1000).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+const fmtSize = b => !b ? '' : b<1024 ? b+' B' : b<1048576 ? (b/1024).toFixed(0)+' KB' : b<1073741824 ? (b/1048576).toFixed(1)+' MB' : (b/1073741824).toFixed(2)+' GB';
+const ext = n => (n.split('.').pop()||'').toUpperCase();
+const digits = s => (s||'').replace(/\D/g,'');
+function avatarColor(s){ let x=0; for (const c of s) x=(x*31+c.charCodeAt(0))>>>0; return `hsl(${x%360} 38% 42%)`; }
+
+/* ---------- state ---------- */
+const IMG=new Set(['.heic','.heif','.jpg','.jpeg','.png','.webp','.gif']), VID=new Set(['.mov','.mp4','.m4v','.3gp']),
+      AUD=new Set(['.opus','.mp3','.m4a','.aac','.caf','.wav','.ogg']),
+      SKIP=new Set(['.thumb','.mmsthumb','.aae','.plist','.pluginpayloadattachment','.ds_store','']);
+const TOP={'Camera Roll':'cam','Messages Attachments':'msg','WhatsApp Media':'wa'};
+const kindOf = e => IMG.has(e)?'img':VID.has(e)?'vid':AUD.has(e)?'aud':'doc';
+const FILES = new Map();   // relative path (from the picked folder) -> File
+const DBF = {};            // sqlite file name -> File
+const DIRS = new Map();    // directory -> Map(stem -> {ext: filename})
+let ITEMS = [], SQL, S = {section:'photos', view:'library', id:null, wa:null, im:null, notes:null};
+const DBS = {};
+
+/* ---------- index the picked folder (port of scan_dir) ---------- */
+const DB_NAMES = new Set(['ChatStorage.sqlite','sms.db','NoteStore.sqlite','AddressBook.sqlitedb']);
+function indexFiles(list){
+  FILES.clear(); DIRS.clear(); ITEMS = [];
+  for (const f of list){
+    const p = (f.webkitRelativePath || f.name).split('/'); p.shift();   // drop the picked folder's own name
+    const rel = p.join('/'), name = p[p.length-1];
+    FILES.set(rel, f);
+    if (DB_NAMES.has(name) && !DBF[name]) DBF[name] = f;
+  }
+  for (const rel of FILES.keys()){
+    const parts = rel.split('/'); if (!TOP[parts[0]]) continue;
+    const name = parts.pop(), dir = parts.join('/');
+    const dot = name.lastIndexOf('.'), stem = dot>0 ? name.slice(0,dot) : name, e = dot>0 ? name.slice(dot).toLowerCase() : '';
+    let d = DIRS.get(dir); if (!d) DIRS.set(dir, d = new Map());
+    let x = d.get(stem); if (!x) d.set(stem, x = {}); x[e] = name;
+  }
+  for (const [dir, stems] of DIRS){
+    const src = TOP[dir.split('/')[0]], g = src==='msg' ? '' : (dir.split('/')[1] || '');
+    for (const [stem, exts] of stems){
+      const used = new Set();
+      const mk = (fname, extra) => { const p = dir+'/'+fname, f = FILES.get(p); return {p, t:Math.floor(f.lastModified/1000), s:f.size, src, g, n:fname, ...extra}; };
+      const still = ['.heic','.jpg','.jpeg','.png'].map(e=>exts[e]).find(Boolean), mov = exts['.mov'];
+      if (src==='wa' && exts['.pdf'] && exts['.jpg']){ used.add(exts['.jpg']); exts['.thumb'] ??= exts['.jpg']; }
+      if (still && mov && (src==='cam'||src==='msg')){ ITEMS.push({...mk(still,{k:'live'}), m:dir+'/'+mov}); used.add(still); used.add(mov); }
+      for (const [e, fname] of Object.entries(exts)){
+        if (used.has(fname) || SKIP.has(e)) continue;
+        const it = mk(fname, {k:kindOf(e)});
+        if (src==='cam' && e==='.png') it.ss = 1;
+        if (exts['.thumb'] && (it.k==='vid'||it.k==='doc')) it.th = dir+'/'+exts['.thumb'];
+        ITEMS.push(it);
+      }
+      if (src==='wa' && Object.keys(exts).length===1 && exts['.thumb']) ITEMS.push({...mk(exts['.thumb'],{k:'img',po:1}), n:stem});
+    }
+  }
+  ITEMS.sort((a,b)=>b.t-a.t);
+}
+const fileOf = p => FILES.get(p);
+
+/* ---------- thumbnails: decoded by the browser, downscaled, queued (newest request first) ---------- */
+const TQ=[], THUMB=new Map(), BLOB=new Map(); let busy=0;
+function pump(){ while (busy<3 && TQ.length){ busy++; TQ.pop()().finally(()=>{ busy--; pump(); }); } }
+const enqueue = fn => new Promise(res => { TQ.push(() => fn().then(res, () => res(null))); pump(); });
+function blobOf(f){ return /\.thumb$/i.test(f.name) ? new Blob([f],{type:'image/jpeg'}) : f; }
+function mkThumb(f, vid){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(blobOf(f)), el = document.createElement(vid?'video':'img');
+    const done = ok => {
+      if (!ok){ URL.revokeObjectURL(url); return rej(); }
+      const w = vid?el.videoWidth:el.naturalWidth, hh = vid?el.videoHeight:el.naturalHeight, sc = Math.min(1, 320/Math.max(w,hh,1));
+      const c = document.createElement('canvas'); c.width = Math.max(1,w*sc|0); c.height = Math.max(1,hh*sc|0);
+      c.getContext('2d').drawImage(el,0,0,c.width,c.height);
+      c.toBlob(b => { URL.revokeObjectURL(url); b ? res(URL.createObjectURL(b)) : rej(); }, 'image/jpeg', .72);
+    };
+    if (vid){ el.muted = true; el.playsInline = true; el.preload = 'auto';
+      el.onloadeddata = () => { el.currentTime = Math.min(.1, el.duration||0); }; el.onseeked = () => done(true); el.onerror = () => done(false); }
+    else { el.onload = () => done(true); el.onerror = () => done(false); }
+    el.src = url; setTimeout(rej, 20000);
+  });
+}
+function thumb(it){
+  const key = it.th || it.p;
+  if (!THUMB.has(key)){
+    const f = fileOf(key); THUMB.set(key, f ? enqueue(() => mkThumb(f, it.k==='vid' && !it.th)) : Promise.resolve(null));
+  }
+  return THUMB.get(key);
+}
+function fullURL(p){ if (!BLOB.has(p)) BLOB.set(p, URL.createObjectURL(blobOf(fileOf(p)))); return BLOB.get(p); }
+const thumbIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){
+  const i = e.target; thumbIO.unobserve(i); i._load?.(); } }, {rootMargin:'300px'});
+function lazyImg(it, onfail){
+  const img = h('img',{alt:'',decoding:'async'});
+  img._load = () => thumb(it).then(u => { if (u){ img.src = u; img.onload = () => img.classList.add('ok'); } else onfail?.(img); });
+  thumbIO.observe(img); return img;
+}
+
+/* ---------- sqlite ---------- */
+async function openDb(name){
+  if (name in DBS) return DBS[name];
+  const f = DBF[name]; if (!f) return DBS[name] = null;
+  return DBS[name] = new SQL.Database(new Uint8Array(await f.arrayBuffer()));
+}
+function qa(db, sql, params=[]){ const st = db.prepare(sql); st.bind(params); const out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; }
+let CONTACTS = null;
+async function contacts(){
+  if (CONTACTS) return CONTACTS;
+  const by = {tail:{}, email:{}}, db = await openDb('AddressBook.sqlitedb');
+  if (db) for (const r of qa(db,`select p.First,p.Last,p.Organization,p.Nickname,m.property,m.value from ABMultiValue m join ABPerson p on p.ROWID=m.record_id where m.property in (3,4)`)){
+    const name = [r.First,r.Last].filter(Boolean).join(' ') || r.Organization || r.Nickname; if (!name || !r.value) continue;
+    if (r.property===3){ const d = digits(r.value); if (d.length>=7) by.tail[d.slice(-9)] = name; } else by.email[r.value.toLowerCase()] = name;
+  }
+  by.name = id => { if (!id) return null; if (id.includes('@') && !id.endsWith('whatsapp.net')) return by.email[id.toLowerCase()] || null;
+    const d = digits(id.split('@')[0]); return d.length>=7 ? by.tail[d.slice(-9)] || null : null; };
+  return CONTACTS = by;
+}
+
+/* ---------- WhatsApp ---------- */
+const WA_TYPES = {0:'text',1:'image',2:'video',3:'audio',4:'contact',5:'location',6:'system',7:'link',8:'document',10:'call',11:'gif',14:'deleted',15:'sticker',20:'image',38:'image',42:'image',46:'poll'};
+const WA_HIDDEN = new Set([19,28,59]);
+let WA_MEMBERS = {};
+async function loadWA(){
+  if (S.wa) return S.wa;
+  const db = await openDb('ChatStorage.sqlite'), C = await contacts(); if (!db) return S.wa = [];
+  for (const r of qa(db,'select Z_PK,ZMEMBERJID,ZCONTACTNAME,ZFIRSTNAME from ZWAGROUPMEMBER')) WA_MEMBERS[r.Z_PK] = [r.ZMEMBERJID, r.ZCONTACTNAME || r.ZFIRSTNAME];
+  const rows = qa(db,`select s.Z_PK,s.ZCONTACTJID,s.ZPARTNERNAME,s.ZLASTMESSAGEDATE,s.ZLASTMESSAGETEXT,
+      (select count(*) from ZWAMESSAGE m where m.ZCHATSESSION=s.Z_PK) n from ZWACHATSESSION s where s.ZCONTACTJID is not null`);
+  return S.wa = rows.filter(r=>r.n).map(r => ({id:r.ZCONTACTJID, name:r.ZPARTNERNAME || C.name(r.ZCONTACTJID) || waLabel(r.ZCONTACTJID), n:r.n,
+      last: r.ZLASTMESSAGEDATE ? Math.floor(r.ZLASTMESSAGEDATE+APPLE) : 0, preview:(r.ZLASTMESSAGETEXT||'').slice(0,100)})).sort((a,b)=>b.last-a.last);
+}
+function waLabel(jid){ const [n,d] = jid.split('@'); return d==='g.us' ? 'Group …'+n.slice(-4) : d==='status' ? 'Status '+n : '+'+n; }
+async function waMessages(jid){
+  const db = await openDb('ChatStorage.sqlite'), C = await contacts();
+  const s = qa(db,'select Z_PK from ZWACHATSESSION where ZCONTACTJID=?',[jid])[0]; if (!s) return [];
+  const rows = qa(db,`select m.Z_PK,m.ZISFROMME,m.ZMESSAGEDATE,m.ZTEXT,m.ZMESSAGETYPE,m.ZGROUPMEMBER,m.ZPUSHNAME,m.ZSTARRED,mi.ZMEDIALOCALPATH,mi.ZTITLE,mi.ZLATITUDE,mi.ZLONGITUDE,mi.ZVCARDNAME,mi.ZFILESIZE
+      from ZWAMESSAGE m left join ZWAMEDIAITEM mi on mi.Z_PK=m.ZMEDIAITEM where m.ZCHATSESSION=? order by m.ZMESSAGEDATE,m.Z_PK`,[s.Z_PK]);
+  const out = [];
+  for (const r of rows){
+    if (WA_HIDDEN.has(r.ZMESSAGETYPE)) continue;
+    const k = WA_TYPES[r.ZMESSAGETYPE] || 'other';
+    const m = {t:Math.floor((r.ZMESSAGEDATE||0)+APPLE), me:!!r.ZISFROMME, k};
+    if (r.ZTEXT) m.text = r.ZTEXT;
+    if (!r.ZISFROMME && WA_MEMBERS[r.ZGROUPMEMBER]){ const [j,nm] = WA_MEMBERS[r.ZGROUPMEMBER];
+      m.from = nm || C.name(j) || (r.ZPUSHNAME && '~'+r.ZPUSHNAME) || (j && '+'+j.split('@')[0]); }
+    if (r.ZSTARRED) m.star = 1;
+    if (['image','video','audio','document','gif','sticker'].includes(k)){
+      const loc = r.ZMEDIALOCALPATH, p = loc && loc.startsWith('Media/') ? 'WhatsApp Media/'+loc.slice(6) : null;
+      m.files = [{k, p: p && FILES.has(p) ? p : null, fname: loc ? loc.split('/').pop() : '', size:r.ZFILESIZE, cap:r.ZTITLE}];
+    } else if (k==='location' && r.ZLATITUDE){ m.lat = r.ZLATITUDE; m.lon = r.ZLONGITUDE; if (r.ZTITLE) m.text = r.ZTITLE; }
+    else if (k==='contact') m.text = r.ZVCARDNAME || m.text || 'Contact card';
+    out.push(m);
+  }
+  return out;
+}
+
+/* ---------- iMessage ---------- */
+function attributedText(b){
+  if (!b) return null;
+  const find = (pat, from) => { outer: for (let i=from; i<=b.length-pat.length; i++){ for (let j=0;j<pat.length;j++) if (b[i+j]!==pat[j]) continue outer; return i; } return -1; };
+  const i = find([...'NSString'].map(c=>c.charCodeAt(0)), 0); if (i<0) return null;
+  let j = find([1,0x2b], i); if (j<0) return null; j += 2;
+  let ln = b[j++]; if (ln===0x81){ ln = b[j]|b[j+1]<<8; j+=2; } else if (ln===0x82){ ln = (b[j]|b[j+1]<<8|b[j+2]<<16|b[j+3]<<24)>>>0; j+=4; }
+  return new TextDecoder().decode(b.slice(j, j+ln));
+}
+const appleTs = v => !v ? 0 : Math.floor((v>1e12 ? v/1e9 : v)+APPLE);
+async function loadIM(){
+  if (S.im) return S.im;
+  const db = await openDb('sms.db'), C = await contacts(); if (!db) return S.im = [];
+  const rows = qa(db,`select c.ROWID,c.chat_identifier,c.display_name,c.service_name,count(j.message_id) n,max(m.date) last from chat c
+      join chat_message_join j on j.chat_id=c.ROWID join message m on m.ROWID=j.message_id group by c.ROWID`);
+  const parts = {}; for (const r of qa(db,'select chj.chat_id cid,h.id hid from chat_handle_join chj join handle h on h.ROWID=chj.handle_id')) (parts[r.cid] ||= []).push(r.hid);
+  const nm = x => C.name(x) || x;
+  return S.im = rows.map(r => { const mem = parts[r.ROWID] || [r.chat_identifier];
+    const name = r.display_name || (mem.length>1 ? mem.slice(0,4).map(x=>nm(x).split(' ')[0]).join(', ')+(mem.length>4?` +${mem.length-4}`:'') : nm(r.chat_identifier));
+    return {id:r.ROWID, name, ident:r.chat_identifier, service:r.service_name, group:mem.length>1, n:r.n, last:appleTs(r.last)}; }).sort((a,b)=>b.last-a.last);
+}
+const MEDIA_EXT = ['.heic','.jpg','.jpeg','.png','.gif','.webp','.mov','.mp4','.m4a','.caf','.pdf'];
+function attPath(filename){
+  const m = /Library\/SMS\/Attachments\/(.+)$/.exec(filename||''); if (!m) return null;
+  const sub = m[1], rel = 'Messages Attachments/'+sub; if (FILES.has(rel)) return rel;
+  const guid = sub.split('/').slice(0,-1).join('/'), stem = sub.split('/').pop().replace(/\.[^.]*$/,'').toLowerCase();
+  const d = DIRS.get('Messages Attachments/'+guid); if (!d) return null;
+  const c = []; for (const exts of d.values()) for (const f of Object.values(exts)) if (MEDIA_EXT.some(e=>f.toLowerCase().endsWith(e))) c.push(f);
+  c.sort((a,b)=> (a.replace(/\.[^.]*$/,'').toLowerCase()!==stem) - (b.replace(/\.[^.]*$/,'').toLowerCase()!==stem) || a.toLowerCase().endsWith('.mov') - b.toLowerCase().endsWith('.mov'));
+  return c.length ? 'Messages Attachments/'+guid+'/'+c[0] : null;
+}
+async function imMessages(id){
+  const db = await openDb('sms.db'), C = await contacts();
+  const rows = qa(db,`select m.ROWID,m.text,m.attributedBody,m.is_from_me,m.date,m.service,m.associated_message_type,m.item_type,m.group_title,h.id handle
+      from chat_message_join j join message m on m.ROWID=j.message_id left join handle h on h.ROWID=m.handle_id where j.chat_id=? order by m.date`,[id]);
+  const atts = {};
+  for (const a of qa(db,`select j.message_id mid,a.filename,a.mime_type,a.transfer_name,a.total_bytes from message_attachment_join j join attachment a on a.ROWID=j.attachment_id
+      join chat_message_join cm on cm.message_id=j.message_id where cm.chat_id=?`,[id])) (atts[a.mid] ||= []).push(a);
+  const out = [];
+  for (const r of rows){
+    if (r.associated_message_type >= 2000) continue;
+    let text = r.text || attributedText(r.attributedBody); if (text) text = text.replaceAll('￼','').trim();
+    const m = {t:appleTs(r.date), me:!!r.is_from_me, k:'text'};
+    if (r.item_type){ m.k='system'; m.text = r.group_title ? `Group renamed to “${r.group_title}”` : 'Group update'; out.push(m); continue; }
+    if (!r.is_from_me && r.handle) m.from = C.name(r.handle) || r.handle;
+    if (text) m.text = text;
+    const files = [];
+    for (const a of atts[r.ROWID] || []){
+      const name = a.transfer_name || (a.filename||'').split('/').pop(); if (name.endsWith('.pluginPayloadAttachment')) continue;
+      const mime = a.mime_type || '', k = mime.startsWith('image')?'image':mime.startsWith('video')?'video':mime.startsWith('audio')?'audio':'document';
+      files.push({k, p:attPath(a.filename), fname:name, size:a.total_bytes});
+    }
+    if (files.length) m.files = files;
+    if (!text && !files.length) continue;
+    out.push(m);
+  }
+  return out;
+}
+
+/* ---------- Notes (port of parse_note; locked notes are listed but not decrypted) ---------- */
+function varint(b,i){ let r=0, s=0; for(;;){ const x=b[i++]; r += (x&0x7f)*2**s; if (!(x&0x80)) return [r,i]; s += 7; } }
+function* pb(buf){ let i=0; const n=buf.length;
+  while (i<n){ let key; [key,i] = varint(buf,i); const f = Math.floor(key/8), wt = key&7; let v;
+    if (wt===0) [v,i] = varint(buf,i); else if (wt===2){ let ln; [ln,i] = varint(buf,i); v = buf.subarray(i,i+ln); i += ln; }
+    else if (wt===1){ v = buf.subarray(i,i+8); i += 8; } else if (wt===5){ v = buf.subarray(i,i+4); i += 4; } else return;
+    yield [f,wt,v]; } }
+const first = (buf,field) => { for (const [f,,v] of pb(buf)) if (f===field) return v; return null; };
+async function gunzip(b){ return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+async function parseNote(blob){
+  const data = blob[0]===0x1f && blob[1]===0x8b ? await gunzip(blob) : blob;
+  const doc = first(data,2), note = doc && first(doc,3); if (!note) return [];
+  const text = new TextDecoder().decode(first(note,2) || new Uint8Array()), runs = [];
+  for (const [f,,v] of pb(note)){ if (f!==5) continue;
+    const r = {len:0,style:null,indent:0,done:null,w:0,u:0,s:0,link:null,att:null};
+    for (const [ff,,vv] of pb(v)){
+      if (ff===1) r.len = vv;
+      else if (ff===2){ for (const [pf,,pv] of pb(vv)){ if (pf===1) r.style = pv; else if (pf===4) r.indent = pv; else if (pf===5){ const d = first(pv,2); r.done = !!d; } } }
+      else if (ff===5) r.w = vv; else if (ff===6) r.u = vv; else if (ff===7) r.s = vv;
+      else if (ff===9) r.link = new TextDecoder().decode(vv);
+      else if (ff===12){ const u = first(vv,2); r.att = u ? new TextDecoder().decode(u) : 'attachment'; } }
+    runs.push(r); }
+  const paras = []; let cur = null, pos = 0;
+  const np = r => ({style:r.style, indent:r.indent, done:r.done, runs:[]});
+  for (const r of runs.length ? runs : [{len:text.length,style:null,indent:0,done:null,w:0,u:0,s:0,link:null,att:null}]){
+    const chunk = text.slice(pos, pos+r.len); pos += r.len;   // lengths are UTF-16 units, same as JS strings
+    chunk.split('\n').forEach((piece,k) => {
+      if (k>0 || !cur){ if (cur) paras.push(cur); cur = np(r); }
+      if (r.att && piece.includes('￼')){ piece = piece.replaceAll('￼',''); cur.runs.push({att:r.att}); }
+      if (piece) cur.runs.push({t:piece,b:r.w===1||r.w===3,i:r.w===2||r.w===3,u:!!r.u,s:!!r.s,link:r.link});
+      cur.style = r.style; cur.indent = r.indent; cur.done = r.done; });
+  }
+  if (cur && cur.runs.length) paras.push(cur);
+  return paras;
+}
+const APPLE_NOTE_Z = 'select Z_NAME,Z_ENT from Z_PRIMARYKEY';
+async function loadNotes(){
+  if (S.notes) return S.notes;
+  const db = await openDb('NoteStore.sqlite'); if (!db) return S.notes = [];
+  const ents = Object.fromEntries(qa(db,APPLE_NOTE_Z).map(r=>[r.Z_NAME,r.Z_ENT]));
+  const folders = Object.fromEntries(qa(db,'select Z_PK,ZTITLE2,ZFOLDERTYPE from ZICCLOUDSYNCINGOBJECT where Z_ENT=?',[ents.ICFolder]).map(r=>[r.Z_PK,{name:r.ZTITLE2||'Notes',type:r.ZFOLDERTYPE||0}]));
+  const notes = [];
+  for (const r of qa(db,`select n.Z_PK,n.ZTITLE1,n.ZSNIPPET,n.ZFOLDER,n.ZCREATIONDATE3,n.ZMODIFICATIONDATE1,n.ZISPASSWORDPROTECTED,d.ZDATA
+      from ZICCLOUDSYNCINGOBJECT n left join ZICNOTEDATA d on d.Z_PK=n.ZNOTEDATA where n.Z_ENT=?`,[ents.ICNote])){
+    const locked = !!r.ZISPASSWORDPROTECTED; let body = [];
+    if (!locked && r.ZDATA) try { body = await parseNote(r.ZDATA); } catch(e){ body = [{style:null,runs:[{t:'(This note could not be read)'}]}]; }
+    const f = folders[r.ZFOLDER] || {name:'Notes',type:0};
+    notes.push({id:r.Z_PK, title:r.ZTITLE1||'New Note', snippet:locked?null:r.ZSNIPPET, folder:f.name, deleted:f.type===1, locked, body,
+      modified:r.ZMODIFICATIONDATE1 ? Math.floor(r.ZMODIFICATIONDATE1+APPLE) : null});
+  }
+  return S.notes = notes.sort((a,b)=>(b.modified||0)-(a.modified||0));
+}
+
+/* ---------- shell + routing ---------- */
+const go = (...p) => { location.hash = p.filter(Boolean).map(enc).join('/'); };
+const SV = (d, extra='') => `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
+const ICON = {
+  photos: SV('<rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),
+  wa: SV('<path d="M12 3a8.5 8.5 0 00-7.3 12.8L3.5 20.5l4.8-1.2A8.5 8.5 0 1012 3z"/>'),
+  msg: SV('<path d="M12 4c4.6 0 8 3 8 6.700S16.600 17.400 12 17.400c-.8 0-1.600-.1-2.300-.3L5.500 19l1-3.300C5 14.600 4 12.800 4 10.700 4 7 7.400 4 12 4z"/>'),
+  notes: SV('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.500 8h7M8.500 12h7M8.500 16h4"/>'),
+  share: SV('<path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8"/>'),
+  prev: SV('<path d="M15 5l-7 7 7 7"/>'), next: SV('<path d="M9 5l7 7-7 7"/>'),
+  chev: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>',
+  back: '<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>',
+};
+// Large-title screens start with the title hidden in the bar; it fades in as the big one scrolls away.
+function header(title, sub, backLabel, large){
+  const t = $('#top'); t.classList.toggle('collapsed', !large);
+  t.replaceChildren(h('div',{class:'bar'},
+    h('div',{}, backLabel ? h('button',{class:'back','aria-label':'Back to '+backLabel,onclick:()=>history.back(),html:ICON.back+'<span>'+backLabel+'</span>'}) : null),
+    h('div',{class:'mid'+(large?' lg':'')}, h('div',{class:'nt'}, title), sub ? h('div',{class:'ns'}, sub) : null), h('div',{})));
+}
+const largeEl = (title, sub) => h('div',{class:'lt'}, h('h1',{},title), sub ? h('p',{},sub) : null);
+const bindLarge = scroll => scroll.addEventListener('scroll', () => $('#top').classList.toggle('collapsed', scroll.scrollTop>36), {passive:true});
+function renderNav(){
+  const nav = $('#nav'); nav.hidden = false;
+  nav.replaceChildren(...[['photos','Photos'],['wa','WhatsApp'],['msg','Messages'],['notes','Notes']].map(([k,l]) =>
+    h('button',{class:S.section===k?'on':'','aria-current':S.section===k?'page':null,onclick:()=>go(k),html:ICON[k]+'<span>'+l+'</span>'})));
+}
+async function route(){
+  const [section='photos', a, b] = location.hash.slice(1).split('/').map(decodeURIComponent);
+  S.section = ['photos','wa','msg','notes'].includes(section) ? section : 'photos';
+  S.view = S.section==='photos' ? (a||'library') : 'x'; S.id = S.section==='photos' ? null : (a||null);
+  document.body.dataset.s = S.section; closeLB(); renderNav();
+  const main = $('#main'); main.className = ''; main.replaceChildren(h('div',{class:'empty'},'Loading…'));
+  try {
+    if (S.section==='photos') renderPhotos(main);
+    else if (S.section==='wa') await renderChatList(main, await loadWA(), 'WhatsApp', waMessages, {src:'wa'});
+    else if (S.section==='msg') await renderChatList(main, await loadIM(), 'Messages', imMessages, {src:'msg'});
+    else await renderNotes(main);
+  } catch(e){ console.error(e); main.replaceChildren(h('div',{class:'empty'}, 'Could not read this part of the backup: '+e.message)); }
+}
+
+/* ---------- photos ---------- */
+const CAM = () => ITEMS.filter(i=>i.src==='cam'), VIEWS = {
+  library:['Library', ()=>CAM()], live:['Live Photos', ()=>CAM().filter(i=>i.k==='live')], videos:['Videos', ()=>CAM().filter(i=>i.k==='vid')],
+  screens:['Screenshots', ()=>CAM().filter(i=>i.ss)], imsg:['iMessage files', ()=>ITEMS.filter(i=>i.src==='msg')],
+  wa:['WhatsApp media', ()=>ITEMS.filter(i=>i.src==='wa'&&!i.po&&(i.k==='img'||i.k==='vid'))] };
+function renderPhotos(main){
+  const [title, fn] = VIEWS[S.view] || VIEWS.library, list = fn();
+  header(title, list.length.toLocaleString()+(list.length===1?' Item':' Items'));
+  main.replaceChildren(h('div',{class:'chips'}, Object.entries(VIEWS).map(([k,[l]]) => h('button',{class:'chip'+((VIEWS[S.view]?S.view:'library')===k?' on':''),onclick:()=>go('photos',k)}, l))));
+  mountGrid(main, list);
+}
+function mountGrid(host, list){
+  const scroll = h('div',{class:'scroll'}); host.append(scroll);
+  if (!list.length){ scroll.append(h('div',{class:'empty'}, FILES.size ? 'Nothing here.' : 'No folder loaded.')); return; }
+  const groups = []; let cur = null;
+  list.forEach((it,idx) => { const d = new Date(it.t*1000), key = d.getFullYear()*12+d.getMonth();
+    if (!cur || cur.key!==key) groups.push(cur = {key,y:d.getFullYear(),m:d.getMonth(),items:[]}); cur.items.push(idx); });
+  const sentinel = h('div',{style:'height:1px'}); scroll.append(sentinel); let gi = 0;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ next(); io.unobserve(sentinel); if (gi<groups.length) io.observe(sentinel); } }, {root:scroll, rootMargin:'1200px'});
+  function next(budget=240){ let n = 0;
+    while (gi<groups.length && n<budget){ const g = groups[gi++], grid = h('div',{class:'grid'});
+      for (const idx of g.items) grid.append(tile(list[idx], idx, list));
+      scroll.insertBefore(h('section',{class:'month'}, h('h3',{}, MONTHS[g.m]+' '+g.y, h('small',{}, g.items.length.toLocaleString())), grid), sentinel); n += g.items.length; }
+    if (gi>=groups.length){ io.disconnect(); sentinel.remove(); } }
+  next(); if (gi<groups.length) io.observe(sentinel);
+}
+function tile(it, idx, list){
+  const visual = it.k==='img'||it.k==='vid'||it.k==='live';
+  const fileTile = () => h('button',{class:'tile file',onclick:()=>openLB(list,idx)}, h('b',{},ext(it.n)), it.n.length>24?it.n.slice(0,22)+'…':it.n);
+  if (!visual) return fileTile();
+  const t = h('button',{class:'tile','aria-label':`${it.k==='vid'?'Video':'Photo'}, ${fmtFull(it.t)}`,onclick:()=>openLB(list,idx)}, lazyImg(it, img => img.replaceWith(h('b',{style:'font-size:13px;color:var(--muted);position:absolute;inset:0;display:grid;place-items:center'}, ext(it.n)))));
+  if (it.k==='vid') t.append(h('span',{class:'badge'},'▶'));
+  if (it.k==='live') t.append(h('span',{class:'badge tl'},'LIVE'));
+  if (it.po) t.append(h('span',{class:'badge'},'Preview'));
+  return t;
+}
+
+/* ---------- chats ---------- */
+async function renderChatList(main, chats, title, loadMsgs, ctx){
+  const c = S.id && chats.find(c=>String(c.id)===S.id);
+  if (c){ header(c.name, null, title); main.replaceChildren(); return transcript(main, loadMsgs(c.id), {src:ctx.src, group:c.group || /@g\.us$/.test(String(c.id))}); }
+  header(title, null, null, true); main.className = 'list';
+  const scroll = h('div',{class:'scroll'}), grp = h('div',{class:'group'});
+  const search = h('input',{class:'search',type:'search',placeholder:'Search',enterkeyhint:'search','aria-label':'Search '+title,value:S[title+'q']||'',oninput:e=>{S[title+'q']=e.target.value; fill();}});
+  scroll.append(largeEl(title, `${chats.length.toLocaleString()} conversations`), h('div',{class:'sw'}, search), grp);
+  main.replaceChildren(scroll); bindLarge(scroll);
+  function fill(){ grp.replaceChildren(); const q = (S[title+'q']||'').trim().toLowerCase();
+    const rows = chats.filter(c=>!q || c.name.toLowerCase().includes(q) || String(c.ident||c.id).toLowerCase().includes(q));
+    if (!rows.length) grp.append(h('div',{class:'empty'}, chats.length ? 'No Results' : `No ${title} database found in the folder you picked.`));
+    for (const c of rows) grp.append(h('button',{class:'row',onclick:()=>go(S.section,String(c.id))},
+      h('div',{class:'av',style:`background:${avatarColor(String(c.ident||c.id))}`}, /^[+\d\s()-]+$/.test(c.name) ? '#' : c.name.split(/[\s,]+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join('')),
+      h('div',{class:'txt'}, h('div',{class:'nm'},c.name), h('div',{class:'sb'}, c.preview || `${c.n.toLocaleString()} messages`)),
+      h('div',{class:'rt'}, c.last ? new Date(c.last*1000).toLocaleDateString(undefined,{month:'short',year:'2-digit'}) : '', h('span',{html:ICON.chev})))); }
+  fill();
+}
+const URL_RE = /(https?:\/\/[^\s<>"]+)/g;
+function richText(text){ return text.split(URL_RE).map(p => /^https?:\/\//.test(p) ? h('a',{href:p,target:'_blank',rel:'noopener noreferrer'},p) : p).filter(Boolean); }
+const KIND_LABEL = {image:'Photo',video:'Video',gif:'GIF',sticker:'Sticker',audio:'Voice message',document:'Document'};
+function fileBubble(f, media){
+  if (!f.p) return h('div',{class:'bub missing'}, `${KIND_LABEL[f.k]||'Attachment'} not in this backup`);
+  if (f.k==='image'||f.k==='video'||f.k==='gif'||f.k==='sticker'){
+    const it = {p:f.p, k: f.k==='video'?'vid':'img', n:f.fname};
+    const img = lazyImg(it, i => i.replaceWith(h('div',{class:'missing',style:'padding:8px'}, `${KIND_LABEL[f.k]} couldn’t be shown`)));
+    img.onclick = () => openLB(media, f._i); img.style.cursor = 'pointer';
+    return h('div',{class:'bub media'}, img, f.cap ? h('div',{style:'padding:6px 7px 2px'}, f.cap) : null);
+  }
+  if (f.k==='audio'){ const a = h('audio',{controls:true,preload:'none',src:fullURL(f.p)});
+    a.addEventListener('error',()=>a.replaceWith('Can’t play this voice message here.')); return h('div',{class:'bub'}, a); }
+  return h('div',{class:'bub'}, h('a',{href:fullURL(f.p),download:f.fname||'file'}, f.cap || f.fname || 'Document'), f.size ? ' ('+fmtSize(f.size)+')' : '');
+}
+function msgEl(m, ctx, media){
+  const SYS = {call:m.me?'You called':'Call',deleted:'This message was deleted',other:'A message type this viewer can’t show'};
+  if (m.k==='system' || m.k in SYS || m.k==='poll') return h('div',{class:'sys'}, m.k==='poll' ? 'Poll'+(m.text?': '+m.text:'') : m.k==='system' ? (m.text||'Group update') : SYS[m.k], ', '+fmtTime(m.t));
+  const el = h('div',{class:'msg'+(m.me?' me':'')});
+  if (ctx.group && !m.me && m.from) el.append(h('div',{class:'who',style:`color:hsl(${[...m.from].reduce((x,c)=>(x*33+c.charCodeAt(0))>>>0,0)%360} 62% 68%)`}, m.from));
+  for (const f of m.files||[]) el.append(fileBubble(f, media));
+  if (m.k==='location'){ el.append(h('div',{class:'bub'}, (m.text?m.text+'\n':''), h('a',{href:`https://maps.apple.com/?ll=${m.lat},${m.lon}`,target:'_blank',rel:'noopener'},'Shared location, open in Maps'), h('span',{class:'tm'},fmtTime(m.t)))); return el; }
+  const text = m.k==='contact' ? 'Contact card: '+m.text : m.text, capOnly = (m.files||[]).some(f=>f.cap && f.cap===text);
+  if (text && !capOnly) el.append(h('div',{class:'bub'}, m.star?'★ ':null, ...richText(text), h('span',{class:'tm'},fmtTime(m.t))));
+  return el;
+}
+async function transcript(host, promise, ctx){
+  const find = h('input',{class:'search',type:'search',placeholder:'Search',enterkeyhint:'search','aria-label':'Search this conversation'}), box = h('div',{class:'convo'}, h('div',{class:'empty'},'Loading messages…'));
+  host.append(h('div',{class:'convo-find'}, find), box);
+  let msgs; try { msgs = await promise; } catch(e){ console.error(e); box.replaceChildren(h('div',{class:'empty'},'Messages couldn’t load: '+e.message)); return; }
+  if (!box.isConnected) return;
+  const media = [];
+  for (const m of msgs) for (const f of m.files||[]) if (f.p && ['image','video','gif'].includes(f.k)){ f._i = media.length; media.push({p:f.p,k:f.k==='video'?'vid':'img',t:m.t,n:f.fname,s:f.size||0,src:ctx.src,g:''}); }
+  if (!msgs.length){ box.replaceChildren(h('div',{class:'empty'},'No messages in this chat.')); return; }
+  let start = Math.max(0, msgs.length-300);
+  function full(){ box.replaceChildren();
+    if (start>0) box.append(h('button',{class:'btn more',onclick:()=>{ const before = box.scrollHeight; start = Math.max(0,start-600); full(); box.scrollTop = box.scrollHeight-before; }}, `Show earlier messages (${start.toLocaleString()} more)`));
+    let last = ''; for (let i=start;i<msgs.length;i++){ const d = new Date(msgs[i].t*1000).toDateString(); if (d!==last){ box.append(h('div',{class:'day'},dayLabel(msgs[i].t))); last = d; } box.append(msgEl(msgs[i],ctx,media)); }
+    box.scrollTop = box.scrollHeight; }
+  function search(q){ box.replaceChildren(); const hits = [];
+    for (let i=msgs.length-1;i>=0&&hits.length<200;i--){ const t = (msgs[i].text||'')+' '+(msgs[i].files||[]).map(f=>f.cap||f.fname||'').join(' '); if (t.toLowerCase().includes(q)) hits.push(i); }
+    if (!hits.length) box.append(h('div',{class:'empty'},'No messages match.'));
+    for (const i of hits.reverse()){ box.append(h('div',{class:'day'},dayLabel(msgs[i].t)), msgEl(msgs[i],ctx,media)); } box.scrollTop = box.scrollHeight; }
+  let tmr; find.addEventListener('input',()=>{ clearTimeout(tmr); tmr = setTimeout(()=>{ const q = find.value.trim().toLowerCase(); q.length>=2 ? search(q) : full(); },200); });
+  full();
+}
+
+/* ---------- notes ---------- */
+const ATT = {'com.apple.notes.table':'Table','public.jpeg':'Image','public.png':'Image','com.apple.drawing':'Drawing','com.apple.drawing.2':'Drawing','public.url':'Link','com.apple.paper':'Drawing'};
+function runsEl(runs){ return runs.map(r => { if (r.att) return h('span',{class:'att'}, `${ATT[r.att]||'Attachment'} (not shown)`);
+  let e = document.createTextNode(r.t); if (r.b) e = h('b',{},e); if (r.i) e = h('i',{},e); if (r.u) e = h('u',{},e); if (r.s) e = h('s',{},e);
+  return r.link ? h('a',{href:r.link,target:'_blank',rel:'noopener noreferrer'},e) : e; }); }
+function noteDoc(n){
+  const doc = h('div',{class:'note-doc'}, h('div',{class:'note-meta'}, [n.folder, n.modified && 'Edited '+fmtFull(n.modified)].filter(Boolean).join(', ')));
+  if (n.locked){ doc.append(h('div',{class:'empty'},'🔒 This note is locked. Unlocking is not supported in the phone version yet; use the desktop viewer.')); return doc; }
+  const body = n.body.slice(); while (body.length && !body[body.length-1].runs.length) body.pop();
+  let num = 0, prev = null;
+  for (const p of body){ const ind = (p.indent||0)*22, c = runsEl(p.runs); let el;
+    if (p.style===100||p.style===101||p.style===102){ if (p.style===102) num = prev===102 ? num+1 : 1; el = h('div',{class:'li',style:`padding-left:${ind}px`}, h('i',{}, p.style===100?'•':p.style===101?'–':num+'.'), h('span',{},c)); }
+    else if (p.style===103) el = h('div',{class:'li'+(p.done?' done':''),style:`padding-left:${ind}px`}, h('i',{}, p.done?'●':'○'), h('span',{},c));
+    else el = h('p',{class:p.style!=null&&p.style<=2?'s'+p.style:null,style:ind?`padding-left:${ind}px`:null}, c);
+    prev = p.style; doc.append(el); }
+  return doc;
+}
+async function renderNotes(main){
+  const all = (await loadNotes()), n = S.id && all.find(n=>String(n.id)===S.id);
+  if (n){ header(n.title, null, 'Notes'); main.replaceChildren(h('div',{class:'scroll'}, noteDoc(n))); return; }
+  const live = all.filter(n=>!n.deleted); header('Notes', null, null, true); main.className = 'list';
+  const scroll = h('div',{class:'scroll'}), grp = h('div',{class:'group'});
+  scroll.append(largeEl('Notes', `${live.length.toLocaleString()} notes`), grp); main.replaceChildren(scroll); bindLarge(scroll);
+  if (!live.length) grp.append(h('div',{class:'empty'}, all.length ? 'Only deleted notes found.' : 'No Notes database found in the folder you picked.'));
+  for (const n of live) grp.append(h('button',{class:'row nolead',onclick:()=>go('notes',String(n.id))}, h('div',{class:'txt'}, h('div',{class:'nm'},(n.locked?'🔒 ':'')+n.title),
+    h('div',{class:'sb'}, (n.modified ? new Date(n.modified*1000).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'2-digit'})+'  ' : '')+(n.locked?'Locked':(n.snippet||'')))), h('div',{class:'rt'}, h('span',{html:ICON.chev}))));
+}
+
+/* ---------- lightbox ---------- */
+const LB = {list:null,i:0,live:null};
+function openLB(list,i){ LB.list = list; LB.i = i; $('#lb').hidden = false; showLB(); }
+function closeLB(){ if ($('#lb').hidden) return; $('#lb').hidden = true; $('#stage').replaceChildren(); }
+function step(d){ const n = LB.i+d; if (n>=0 && n<LB.list.length){ LB.i = n; showLB(); } }
+function showLB(){
+  const it = LB.list[LB.i], stage = $('#stage'); stage.replaceChildren(); stage.classList.remove('playing');
+  const f = fileOf(it.p); if (!f){ stage.append(h('div',{class:'empty'},'File not found.')); return; }
+  if (it.k==='img'||it.k==='live'){ stage.append(h('img',{src:fullURL(it.p),alt:it.n}));
+    if (it.k==='live'){ const v = h('video',{class:'lv',src:fullURL(it.m),muted:true,playsinline:true,preload:'auto'}); v.muted = true; stage.append(v);
+      const play = () => { v.currentTime = 0; stage.classList.add('playing'); v.play().catch(()=>{}); }; v.addEventListener('ended',()=>stage.classList.remove('playing'));
+      stage.addEventListener('click', play, {once:true}); } }
+  else if (it.k==='vid') stage.append(h('video',{src:fullURL(it.p),controls:true,autoplay:true,playsinline:true}));
+  else if (it.k==='aud') stage.append(h('audio',{src:fullURL(it.p),controls:true,autoplay:true}));
+  else stage.append(h('div',{class:'empty'}, it.n));
+  $('#lbbar').replaceChildren(h('a',{class:'lbi','aria-label':'Save',href:fullURL(it.p),download:it.n,html:ICON.share}),
+    h('div',{class:'g'}, h('div',{class:'d'}, fmtFull(it.t)), h('div',{class:'c'}, `${LB.i+1} of ${LB.list.length}`)),
+    h('button',{class:'lbi','aria-label':'Previous',onclick:()=>step(-1),html:ICON.prev}), h('button',{class:'lbi','aria-label':'Next',onclick:()=>step(1),html:ICON.next}));
+}
+$('#lbx').onclick = closeLB;
+let tx = null; $('#stage').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#stage').addEventListener('touchend',e=>{ if (tx==null) return; const dx = e.changedTouches[0].clientX-tx; if (Math.abs(dx)>60) step(dx<0?1:-1); tx = null; });
+
+/* ---------- boot ---------- */
+function bootScreen(msg){
+  $('#nav').hidden = true; $('#main').className = ''; header('');
+  const log = h('div',{id:'log'}, msg||'');
+  const pick = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    log.textContent = `Reading ${files.length.toLocaleString()} files…`; await new Promise(r=>setTimeout(r,30));
+    try { SQL ||= await initSqlJs({locateFile:f=>'https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/'+f}); indexFiles(files); }
+    catch(err){ log.textContent = 'Failed: '+err.message; return; }
+    const have = Object.keys(DBF);
+    if (!ITEMS.length && !have.length){ log.textContent = `Loaded ${files.length} files but found no Camera Roll, Messages Attachments, WhatsApp Media or databases. Pick the folder that contains them.`; return; }
+    if (!location.hash) location.hash = 'photos'; route(); };
+  const input = h('input',{type:'file',webkitdirectory:true,multiple:true,style:'display:none',onchange:pick}); window.__bv.pick = pick;
+  $('#main').replaceChildren(h('div',{class:'boot'}, h('div',{class:'app-icon',html:ICON.photos}), h('h2',{},'Your iPhone Backup'),
+    h('p',{},'Plug in the SSD, then choose the folder that holds Camera Roll, Messages Attachments, WhatsApp Media and the Backup Viewer data folder. Everything is read on this phone and nothing is uploaded.'),
+    h('button',{class:'btn pri',onclick:()=>input.click()},'Choose Backup Folder'), input, log));
+}
+window.addEventListener('hashchange', () => { if (FILES.size) route(); });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('keydown', e => { if ($('#lb').hidden) return; if (e.key==='Escape') closeLB(); if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); });
+window.__bv = {S, ITEMS: () => ITEMS};   // test hook
+bootScreen();
+</script>
+</body>
+</html>
