@@ -646,10 +646,11 @@ function bootScreen(msg){
     const have = Object.keys(DBF);
     if (!ITEMS.length && !have.length){ log.textContent = `Loaded ${files.length} files but found no Camera Roll, Messages Attachments, WhatsApp Media or databases. Pick the folder that contains them.`; return; }
     if (!location.hash) location.hash = 'photos'; route(); };
-  const input = h('input',{type:'file',webkitdirectory:true,multiple:true,style:'display:none',onchange:pick}); window.__bv.pick = pick;
+  // iOS Safari ignores .click() on a display:none input; the real input must sit on top of the button and take the tap
+  const input = h('input',{type:'file',webkitdirectory:true,style:'position:absolute;inset:0;width:100%;height:100%;opacity:0',onchange:pick}); window.__bv.pick = pick;
   $('#main').replaceChildren(h('div',{class:'boot'}, h('div',{class:'app-icon',html:ICON.photos}), h('h2',{},'Your iPhone Backup'),
     h('p',{},'Plug in the SSD, then choose the folder that holds Camera Roll, Messages Attachments, WhatsApp Media and the Backup Viewer data folder. Everything is read on this phone and nothing is uploaded.'),
-    h('button',{class:'btn pri',onclick:()=>input.click()},'Choose Backup Folder'), input, log));
+    h('div',{style:'position:relative'}, h('div',{class:'btn pri',style:'display:flex;align-items:center;justify-content:center'},'Choose Backup Folder'), input), log));
 }
 window.addEventListener('hashchange', () => { if (FILES.size) route(); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});

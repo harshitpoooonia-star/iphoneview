@@ -1,4 +1,4 @@
-const C='bv3';
+const C='bv4';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
 // cache-first; sql.js from the CDN is cached on first load so the app works offline afterwards
