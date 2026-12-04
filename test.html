@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta name="viewport" content="width=device-width"><title>picker test</title>
+<body style="font:18px system-ui;padding:16px">
+<p><b>A</b> folder input (visible)<br><input type=file webkitdirectory onchange="r(this,'A')"></p>
+<p><b>B</b> plain files input<br><input type=file multiple onchange="r(this,'B')"></p>
+<p><b>C</b> button + hidden folder input (what the app does)<br><button onclick="h.click()">Tap</button><input id=h type=file webkitdirectory multiple style="display:none" onchange="r(this,'C')"></p>
+<pre id=o>Tap each; result shows here.</pre>
+<script>function r(i,n){const f=[...i.files];o.textContent+=`\n${n}: ${f.length} files, first path: ${f[0]&&(f[0].webkitRelativePath||'(none)')}`}</script>
